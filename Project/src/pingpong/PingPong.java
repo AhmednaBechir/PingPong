@@ -35,12 +35,33 @@ public class PingPong {
     }
 
     private void handleStart() throws Exception {
-        //To be implemented
+        if (state == State.NOT_STARTED) {
+            send("WANT_PING", id);
+            state = State.STARTED;
+        }
     }
 
     private void startConsumer() throws Exception {
         //To be implemented
     }
+
+
+    private void send(String type) throws Exception {
+        send(type, -1);
+    }
+
+    private void send(String type, int id) throws Exception {
+        String msg;
+        if (id == -1) {
+            msg = type;
+        } else {
+            msg = type + ":" + id;
+        }
+
+        channel.basicPublish("", outQueue, null, msg.getBytes(StandardCharsets.UTF_8));
+        System.out.println("Sent: " + msg + " | State=" + state);
+    }
+
 
 
     public static void main(String[] args) throws Exception {
