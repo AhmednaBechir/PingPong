@@ -42,9 +42,21 @@ public class PingPong {
     }
 
     private void startConsumer() throws Exception {
-        //To be implemented
+        DeliverCallback callback = (tag, delivery) -> {
+            String msg = new String(delivery.getBody(), StandardCharsets.UTF_8);
+            try {
+				handleMessage(msg);
+			} catch (Exception e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+        };
+        channel.basicConsume(inQueue, true, callback, tag -> {});
     }
 
+    private void handleMessage(String msg) throws Exception {
+        //To be implemented
+    }
 
     private void send(String type) throws Exception {
         send(type, -1);
