@@ -54,8 +54,54 @@ public class PingPong {
         channel.basicConsume(inQueue, true, callback, tag -> {});
     }
 
+
     private void handleMessage(String msg) throws Exception {
-        //To be implemented
+        
+        String[] parts = msg.split(":");
+        String type = parts[0];
+        int otherId = parts.length > 1 ? Integer.parseInt(parts[1]) : -1;
+
+        switch (type) {
+            case "WANT_PING":
+                if (state == State.NOT_STARTED) {
+                    send("GO_AHEAD");
+                    state = State.PONG;
+                } else if (state == State.STARTED) {
+                    if (otherId < id) {
+                        send("GO_AHEAD");
+                        state = State.PONG;
+                    } else {
+                        send("PING");
+                        state = State.PING;
+                    }
+                }
+                break;
+
+            case "PING":
+                if (state == State.STARTED) {
+                    send("PONG");
+                    state = State.PONG;
+                } else if (state == State.PONG) {
+                    send("PONG");
+                }
+                break;
+
+            case "PONG":
+                if (state == State.PING) {
+                    send("PING");
+                }
+                break;
+
+            case "GO_AHEAD":
+                if (state == State.STARTED) {
+                    send("PING");
+                    state = State.PING;
+                } else if (state == State.PING) {
+                 // here we do nothing, so we don't even need this whole else statement, the only reason we have it here, is to show we thought of this possibility   
+                }
+                break;
+        }
+
     }
 
     private void send(String type) throws Exception {
