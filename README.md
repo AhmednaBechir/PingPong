@@ -2,23 +2,14 @@
 
 In this project, we implement several coordination mechanisms using **RabbitMQ**.
 
-## 1. Coordination Schemes
-
-First, we map the coordination notions seen in class to RabbitMQ concepts.  
-The following schemes are implemented:
-
-- **Direct communication (Client–Server)** — package `client_server`
-- **Message Oriented Middleware (MOM)** — package `MOM`
-- **Publish–Subscribe** — package `publish_subscribe`
-
-## 2. Ping-Pong Algorithm
+## 1. Ping-Pong Algorithm
 
 We implement the **ping-pong algorithm** presented in class using RabbitMQ queues.  
 Two nodes exchange messages (`PING`, `PONG`, `GO_AHEAD`, `WANT_PING`) according to the rules of the algorithm and maintain an internal state machine.
 
 ---
 
-## 3. Bonus Algorithms
+## 2. Bonus Algorithms
 
 ### Ring Election Algorithm
 
@@ -116,7 +107,7 @@ The algorithm finishes when the root receives all acknowledgements.
 
 ---
 
-## 4. Compilation and Execution
+## 3. Compilation and Execution
 
 ### Compilation
 
