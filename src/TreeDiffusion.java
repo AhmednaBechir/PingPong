@@ -8,12 +8,6 @@ import java.util.concurrent.CountDownLatch;
 
 public class TreeDiffusion {
 
-    private static final String HOST = "seal.lmq.cloudamqp.com";
-    private static final int PORT = 5672;
-    private static final String USERNAME = "pivwqphw";
-    private static final String PASSWORD = "PWd3oPyJh8GQC2awGmRYBPmqDZ_YrGeX";
-    private static final String VHOST = "pivwqphw";
-
     enum Mode {
         SIMPLE,
         ACK
@@ -315,11 +309,7 @@ public class TreeDiffusion {
         printTopology(adj);
 
         ConnectionFactory factory = new ConnectionFactory();
-        factory.setHost(HOST);
-        factory.setPort(PORT);
-        factory.setUsername(USERNAME);
-        factory.setPassword(PASSWORD);
-        factory.setVirtualHost(VHOST);
+        factory.setHost("localhost");
 
         Connection connection = factory.newConnection();
 

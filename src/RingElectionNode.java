@@ -4,12 +4,6 @@ import java.nio.charset.StandardCharsets;
 
 public class RingElectionNode {
 
-    private static final String HOST = "seal.lmq.cloudamqp.com";
-    private static final int PORT = 5672;
-    private static final String USERNAME = "pivwqphw";
-    private static final String PASSWORD = "PWd3oPyJh8GQC2awGmRYBPmqDZ_YrGeX";
-    private static final String VHOST = "pivwqphw";
-
     private final int myId;
     private final String name;
     private final String inQueue;
@@ -110,11 +104,7 @@ public class RingElectionNode {
         boolean start = args.length == 5 && args[4].equalsIgnoreCase("start");
 
         ConnectionFactory factory = new ConnectionFactory();
-        factory.setHost(HOST);
-        factory.setPort(PORT);
-        factory.setUsername(USERNAME);
-        factory.setPassword(PASSWORD);
-        factory.setVirtualHost(VHOST);
+        factory.setHost("localhost");
 
         Connection connection = factory.newConnection();
         Channel channel = connection.createChannel();
