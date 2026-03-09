@@ -107,7 +107,7 @@ The algorithm finishes when the root receives all acknowledgements.
 
 ---
 
-## 3. Compilation and Execution
+## 3. Compilation, Execution and GIT repo
 
 ### Compilation
 
@@ -193,4 +193,10 @@ Diffusion with acknowledgements:
 
 ```
 make diffusion-ack
+```
+
+
+### Git repo link
+```
+https://github.com/AhmednaBechir/PingPong/
 ```
