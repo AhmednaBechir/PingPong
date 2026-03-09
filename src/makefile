@@ -61,3 +61,6 @@ diffusion-simple:
 # in terminal 2: make diffusion-ack
 diffusion-ack:
 	$(JAVA) -cp ".:$(LIB)" TreeDiffusion tree.txt 0 ack hello
+
+clean:
+	rm -f *.class
