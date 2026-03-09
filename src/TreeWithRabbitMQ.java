@@ -7,12 +7,6 @@ import java.util.*;
 
 public class TreeWithRabbitMQ {
 
-    private static final String HOST = "seal.lmq.cloudamqp.com";
-    private static final int PORT = 5672;
-    private static final String USERNAME = "pivwqphw";
-    private static final String PASSWORD = "PWd3oPyJh8GQC2awGmRYBPmqDZ_YrGeX";
-    private static final String VHOST = "pivwqphw";
-
     static class NodeRuntime {
         private final int id;
         private final List<Integer> neighbors;
@@ -196,11 +190,7 @@ public class TreeWithRabbitMQ {
         printTree(adj);
 
         ConnectionFactory factory = new ConnectionFactory();
-        factory.setHost(HOST);
-        factory.setPort(PORT);
-        factory.setUsername(USERNAME);
-        factory.setPassword(PASSWORD);
-        factory.setVirtualHost(VHOST);
+        factory.setHost("localhost");
 
         Connection connection = factory.newConnection();
 
